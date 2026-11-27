@@ -2,7 +2,7 @@
 
 ## CI/CD 와 GitHub Actions
 
-**CI(지속적 통합)** 는 코드를 합칠 때마다 자동으로 빌드·테스트하는 것이고, **CD(지속적 배포)** 는 검사를 통과한 코드를 자동으로 배포하는 것이다. 강의 자료의 Jenkins 실습에서는 CI 서버를 직접 설치하고 Webhook·Credential 을 연결했다. **GitHub Actions** 는 저장소의 `.github/workflows/` 폴더에 있는 YAML 파일만 읽어, GitHub 가 준비한 가상 컴퓨터(러너)에서 명령을 실행한다.
+**CI(지속적 통합)** 는 코드를 합칠 때마다 자동으로 빌드·테스트하는 것이고, **CD(지속적 배포)** 는 검사를 통과한 코드를 자동으로 배포하는 것이다. **GitHub Actions** 는 저장소의 `.github/workflows/` 폴더에 있는 YAML 파일만 읽어, GitHub 가 준비한 가상 컴퓨터(러너)에서 명령을 실행한다.
 
 ## 구성 요소
 
