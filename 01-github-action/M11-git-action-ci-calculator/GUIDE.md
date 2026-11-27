@@ -28,18 +28,6 @@ jobs:
 
 > 💡 러너는 **매번 빈 컴퓨터**다. 그래서 항상 checkout 부터 시작하고, googletest 도 매번 새로 내려받아 빌드한다.
 
-## Jenkins 실습과 비교
-
-| Jenkins 실습 단계 | GitHub Actions |
-| --- | --- |
-| 1. Jenkins 설치 및 계정 설정 | 필요 없음 |
-| 2. Jenkins - github 계정 연동 (토큰, Credential) | 필요 없음 (같은 저장소 권한) |
-| 3~4. 프로젝트 생성, 빌드 스크립트 | `ci.yml` 의 `steps` |
-| 5. push → 자동 빌드 (ngrok, Webhook) | `on: push` |
-| 6~7. PR 빌드, 상태 반영 | `on: pull_request` + Rulesets |
-| 8. SonarQube | `sonar.yml` + SonarQube Cloud |
-| 9. Publish Over SSH | `deploy.yml` + `appleboy/scp-action` |
-
 ## 이 모듈에서 만드는 것
 
 ```
