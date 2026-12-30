@@ -441,14 +441,26 @@ git switch main && git pull
 
 1. https://sonarcloud.io → **GitHub 계정으로 로그인**
 2. 내 GitHub 계정(조직) import → `my-calculator-ci` 를 선택해 프로젝트 생성
-3. 프로젝트 **Information** 에서 **Organization key**, **Project key** 확인
+3. 프로젝트 정보에서 **Organization key**, **Project key** 확인
+   1. 프로젝트 화면 왼쪽 위의 **메뉴 아이콘(☰)** 을 눌러 왼쪽 메뉴를 연다. (화면이 바뀌어 메뉴가 기본으로 접혀 있다)
+   2. 메뉴의 **프로젝트(Project)** 항목 아래에 있는 **프로젝트 정보(Project Information)** 를 선택한다.
+   3. 열린 화면에서 **Project Key** 와 **Organization Key** 를 각각 복사해 둔다. (7-2 에서 `sonar-project.properties` 에 넣는다)
+
+   | 키 | 값 모양 (예) |
+   | --- | --- |
+   | Organization Key | GitHub 아이디(소문자) — `saleese` |
+   | Project Key | `조직키_저장소이름` — `saleese_my-calculator-ci` |
+
+   > ⚠️ 예와 비슷해 보여도 짐작해서 쓰지 말고 **화면 값을 그대로 복사**한다. 하나라도 틀리면 분석 단계에서 `Project not found` 오류가 난다.
+   >
+   > 💡 메뉴 이름은 화면 언어 설정에 따라 영어(Project Information)나 한국어(프로젝트 정보)로 보인다. 화면 구성은 앞으로도 바뀔 수 있으니, 메뉴가 안 보이면 왼쪽 위 메뉴 아이콘부터 찾는다.
 4. **Administration › Analysis Method** 에서 **Automatic Analysis 끄기** (C/C++ 는 CI 기반 분석을 쓴다)
 5. **My Account › Security** 에서 토큰 생성 → 복사
 6. GitHub 저장소 **Settings › Secrets and variables › Actions › New repository secret** → Name `SONAR_TOKEN`, Secret 에 토큰 붙여 넣기
 
 ## 7-2. 설정 파일과 워크플로 추가
 
-📝 `sonar-project.properties` 의 두 값을 3번에서 확인한 값으로 바꾼다.
+📝 `sonar-project.properties` 의 두 값을 7-1 의 3번(프로젝트 정보)에서 복사한 값으로 바꾼다.
 
 ```properties
 sonar.organization=<organization key>
@@ -598,7 +610,7 @@ GitHub 러너는 인터넷에 있으므로, 학교 방화벽 안의 서버에는
 | PR 에 `Expected — Waiting for status to be reported` | Rulesets 의 필수 검사 이름과 잡 이름(`build-test`)이 다르다 |
 | `GH013: Repository rule violations found` | 6단계 규칙이 동작한 것. 브랜치 + PR 로 올린다 |
 | SonarQube: `You are running CI analysis while Automatic Analysis is enabled` | 7-1 의 4번(Automatic Analysis 끄기)을 하지 않았다 |
-| SonarQube: `Project not found` / 401 | `sonar.organization`, `sonar.projectKey` 값 또는 `SONAR_TOKEN` secret 확인 |
+| SonarQube: `Project not found` / 401 | `sonar.organization`, `sonar.projectKey` 값을 7-1 의 3번(메뉴 아이콘 → 프로젝트 → 프로젝트 정보)에서 다시 복사. 또는 `SONAR_TOKEN` secret 확인 |
 | SonarQube: `0 C/C++/Objective-C files were analyzed` | 빌드를 Build Wrapper 로 감싸지 않았거나 `compile-commands` 경로가 틀렸다 |
 | Deploy: `dial tcp …: i/o timeout` | 러너가 서버에 접속하지 못한다. 서버 방화벽/포트 확인, 또는 8-3 self-hosted runner |
 | Deploy: `ssh: handshake failed: … unable to authenticate` | `SSH_USER` / `SSH_PASSWORD` secret 값 확인 |
